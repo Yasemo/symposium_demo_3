@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symposium Demo - Interactive Content Blocks</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/modal.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">Symposium Demo</h1>
+                <p class="app-subtitle">Interactive Content Block Platform</p>
+                <div class="header-actions">
+                    <button id="createBlockBtn" class="btn btn-primary">
+                        <span class="btn-icon">+</span>
+                        Create New Block
+                    </button>
+                    <button id="refreshBtn" class="btn btn-secondary">
+                        <span class="btn-icon">↻</span>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Loading content blocks...</p>
+                <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 1rem;">
+                    If this takes too long,
+                    <button onclick="app.loadContentBlocks()" class="btn btn-secondary" style="margin-left: 0.5rem; padding: 0.25rem 0.75rem; font-size: 0.8rem;">
+                        Click to Refresh
+                    </button>
+                </p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <h3>Failed to load content blocks</h3>
+                <p id="errorMessage">An error occurred while loading your content blocks.</p>
+                <button id="retryBtn" class="btn btn-primary">Try Again</button>
+            </div>
+
+            <!-- Content Blocks Grid -->
+            <div id="contentBlocksGrid" class="content-blocks-grid">
+                <!-- Content blocks will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">📄</div>
+                <h3>No content blocks yet</h3>
+                <p>Create your first interactive content block to get started.</p>
+                <button id="createFirstBlockBtn" class="btn btn-primary">
+                    <span class="btn-icon">+</span>
+                    Create Your First Block
+                </button>
+            </div>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="app-footer">
+            <div class="status-info">
+                <span id="statusText">Ready</span>
+                <span id="blockCount">0 blocks</span>
+            </div>
+            <div class="connection-status">
+                <span id="connectionIndicator" class="status-indicator connected"></span>
+                <span id="connectionText">Connected</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container hidden">
+        <!-- Modal content will be dynamically inserted here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/app.js"></script>
+    <script src="scripts/content-block-manager.js"></script>
+    <script src="scripts/iframe-communication.js"></script>
+</body>
+</html>
